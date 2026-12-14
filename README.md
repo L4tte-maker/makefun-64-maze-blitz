@@ -1,0 +1,7 @@
+# 64-Maze Blitz: Fastest Python Solver Wins
+$2 (3 places), ends 15 Dec 2026 01:00 UTC / 08:00 WIB. Brief explicitly: "Free to enter." Python solver reads /input/<id>.in, writes /output/<id>.out, one line per maze: minimum 4-directional steps S->E or -1. T 1..64, R/C 2..120, pass hidden tests under 0.75s, fastest total CPU wins. Stdin fallback for the public sample.
+Run: `python3 main.py < sample.txt` (expect 8 / -1).
+Algorithm: hybrid exact BFS. Bit-parallel bidirectional BFS (big-int frontier shifts) for open/random mazes; node bidirectional BFS (smaller frontier first) for dense (>=40% walls) or structured-wall (long straight runs) mazes and as fallback if a winding path exceeds 600 BFS levels. No third-party deps.
+Local tests (15 Dec 2026, Python 3.12): sample 8/-1; 5,000 random mazes vs brute-force BFS 0 mismatches; exhaustive 4x4 (16,384) + 3x5 (8,192) wall subsets 0 mismatches; edges S adjacent E=1, walled-off=-1, missing S/E=-1, CRLF/extra whitespace OK, /input->/output file mode OK. Bench 64x120x120 best-of-5: open 0.107s, snake corridor 0.238s (worst), comb 0.071s, random20% walls 0.086s, random30% 0.053s, enclosed E 0.005s — all well under the 0.75s cap locally.
+Fee check: bounty page re-read 15 Dec 2026 ~04:00 WIB states "Free to enter"; parent must re-confirm $0 on the submit screen and stop if any fee appears.
+Status: prepared for parent submit (Saito approved free entries); not submitted by this agent, no login/payment/wallet action.
